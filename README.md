@@ -1,42 +1,59 @@
-# TicketPilot – AI Order Tracking Agent
 
-## Project Description
-TicketPilot is an AI-powered order tracking agent built using Python and Google Gemini API. It helps users check their order status by entering an order ID.
+# TicketPilot - AI Support Ticket Triage Agent
+
+## Project Overview
+TicketPilot is an AI-powered customer support ticket triage agent developed using Python and Google's Gemini API.
+
+It automatically analyzes customer support tickets, identifies their categories, checks order status, verifies refund eligibility, and generates helpful customer replies.
 
 ## Features
-- Checks order status using order ID.
-- Shows customer details.
-- Provides delivery information.
-- Identifies invalid order IDs.
-- Uses Gemini AI function calling.
-- Accepts questions from users.
+- Reads customer support tickets from tickets.json.
+- Classifies tickets into Billing, Shipping, Bug, or Other.
+- Checks customer order status using order IDs.
+- Checks refund eligibility.
+- Uses Gemini AI for tool calling.
+- Generates polite customer support replies.
+- Supports multiple tool-calling rounds with a maximum of 5 rounds.
+- Logs tool calls and their results.
 
 ## Technologies Used
 - Python
 - Google Gemini API
-- Google GenAI
+- Google GenAI SDK
+- JSON
 - Python-dotenv
-- VS Code
 
-## Sample Order IDs
-- A101
-- A102
-- A103
-- A104
-- A105
+## Project Files
+
+- main.py - Main AI agent program.
+- tickets.json - Sample customer support tickets.
+- .env - Stores the Gemini API key.
+- .gitignore - Prevents sensitive files from being uploaded.
 
 ## How to Run the Project
 
-1. Install Python.
-2. Install required libraries:
-   `pip install google-genai python-dotenv`
-3. Create a `.env` file and add your Gemini API key:
-   `GEMINI_API_KEY=your_api_key`
-4. Run the program:
-   `python main.py`
+1. Install the required packages:
 
-## Project Output
-The agent checks the order and gives a natural-language response with customer name, order status, and expected delivery.
+   pip install google-genai python-dotenv
 
-## Author
-Created as a Python AI tool-calling project.
+2. Add your Gemini API key to the .env file:
+
+   GEMINI_API_KEY=your_api_key
+
+3. Run the program:
+
+   python main.py
+
+## Testing
+The project was tested with 10 sample customer support tickets.
+
+Testing includes:
+- Ticket category classification.
+- Order status lookup.
+- Refund eligibility checking.
+- Customer reply generation.
+- Login issue classification correction.
+- Five-round tool-calling safety limit.
+
+## Conclusion
+TicketPilot demonstrates how an AI agent can use Python functions and Gemini tool calling to automate customer support ticket analysis and generate helpful customer responses.

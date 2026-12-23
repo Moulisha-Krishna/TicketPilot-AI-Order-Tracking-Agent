@@ -1,0 +1,73 @@
+
+[
+  {
+    "id": "T101",
+    "subject": "Payment deducted twice",
+    "body": "I paid for my order but the amount was deducted twice.",
+    "customer_email": "ravi@gmail.com",
+    "order_id": "A101"
+  },
+  {
+    "id": "T102",
+    "subject": "Order not delivered",
+    "body": "My order has not arrived yet.",
+    "customer_email": "sita@gmail.com",
+    "order_id": "A102"
+  },
+  {
+    "id": "T103",
+    "subject": "Website login problem",
+    "body": "I cannot log in to my account.",
+    "customer_email": "ram@gmail.com",
+    "order_id": ""
+  },
+  {
+    "id": "T104",
+    "subject": "Refund request",
+    "body": "I want a refund for my cancelled order.",
+    "customer_email": "devi@gmail.com",
+    "order_id": "A104"
+  },
+  {
+    "id": "T105",
+    "subject": "App crashing",
+    "body": "The application crashes whenever I open it.",
+    "customer_email": "kiran@gmail.com",
+    "order_id": ""
+  },
+  {
+    "id": "T106",
+    "subject": "Wrong item received",
+    "body": "I received a different product from what I ordered.",
+    "customer_email": "anil@gmail.com",
+    "order_id": "A106"
+  },
+  {
+    "id": "T107",
+    "subject": "Payment failure",
+    "body": "My payment failed but money was deducted.",
+    "customer_email": "priya@gmail.com",
+    "order_id": "A107"
+  },
+  {
+    "id": "T108",
+    "subject": "Delivery delay",
+    "body": "My package is delayed. Please check the status.",
+    "customer_email": "john@gmail.com",
+    "order_id": "A108"
+  },
+  {
+    "id": "T109",
+    "subject": "Unable to reset password",
+    "body": "I am not receiving the password reset email.",
+    "customer_email": "maya@gmail.com",
+    "order_id": ""
+  },
+  {
+    "id": "T110",
+    "subject": "Refund not received",
+    "body": "My refund has not arrived in my bank account.",
+    "customer_email": "arun@gmail.com",
+    "order_id": "A110"
+  }
+]
