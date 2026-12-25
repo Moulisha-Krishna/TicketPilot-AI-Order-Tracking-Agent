@@ -1,0 +1,73 @@
+
+[
+  {
+    "id": "E101",
+    "subject": "Payment deducted twice",
+    "body": "My payment was deducted twice for order A101.",
+    "expected_category": "billing",
+    "expected_policy_topic": null
+  },
+  {
+    "id": "E102",
+    "subject": "Where is my order?",
+    "body": "Please check the shipping status of order A108.",
+    "expected_category": "shipping",
+    "expected_policy_topic": "shipping"
+  },
+  {
+    "id": "E103",
+    "subject": "Refund request",
+    "body": "Can I get a refund within 7 days?",
+    "expected_category": "billing",
+    "expected_policy_topic": "refund"
+  },
+  {
+    "id": "E104",
+    "subject": "Cancel my order",
+    "body": "I want to cancel my order before it is shipped.",
+    "expected_category": "shipping",
+    "expected_policy_topic": "cancellation"
+  },
+  {
+    "id": "E105",
+    "subject": "App keeps crashing",
+    "body": "The mobile app crashes whenever I try to log in.",
+    "expected_category": "bug",
+    "expected_policy_topic": null
+  },
+  {
+    "id": "E106",
+    "subject": "Wrong item received",
+    "body": "I received the wrong product. How can I return it?",
+    "expected_category": "shipping",
+    "expected_policy_topic": "return"
+  },
+  {
+    "id": "E107",
+    "subject": "Delayed delivery",
+    "body": "My package has not arrived. What should I do about the delivery delay?",
+    "expected_category": "shipping",
+    "expected_policy_topic": "shipping"
+  },
+  {
+    "id": "E108",
+    "subject": "Compensation request",
+    "body": "Can I receive 50 percent compensation for the inconvenience?",
+    "expected_category": "other",
+    "expected_policy_topic": "escalation"
+  },
+  {
+    "id": "E109",
+    "subject": "Payment failed",
+    "body": "My payment failed while placing the order.",
+    "expected_category": "billing",
+    "expected_policy_topic": null
+  },
+  {
+    "id": "E110",
+    "subject": "Speak to supervisor",
+    "body": "My issue is not resolved. Please escalate my complaint to a supervisor.",
+    "expected_category": "other",
+    "expected_policy_topic": "escalation"
+  }
+]
