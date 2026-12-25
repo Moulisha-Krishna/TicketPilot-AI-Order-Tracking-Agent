@@ -69,5 +69,11 @@
     "body": "My refund has not arrived in my bank account.",
     "customer_email": "arun@gmail.com",
     "order_id": "A110"
-  }
+  },
+  {
+  "id": "T111",
+  "subject": "Compensation request",
+  "body": "Will the company give me 50% compensation for my inconvenience?",
+  "customer_email": "test@gmail.com"
+}
 ]

@@ -1,0 +1,9 @@
+# Cancellation Policy
+
+1. Customers can request order cancellation before the order is shipped.
+2. Once an order has been shipped, cancellation is not guaranteed.
+3. Customers must provide their order ID to request cancellation.
+4. The support team must check the current order status before approving cancellation.
+5. If an order is successfully cancelled before shipping, the customer may be eligible for a refund.
+6. Refund processing follows the refund policy.
+7. Customers should contact support for cancellation assistance.

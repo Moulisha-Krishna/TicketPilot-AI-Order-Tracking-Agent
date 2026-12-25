@@ -1,10 +1,13 @@
 
-# TicketPilot - AI Support Ticket Triage Agent
+# TicketPilot - AI Support Ticket Triage Agent with RAG
 
 import os
 import json
 from dotenv import load_dotenv
 from google import genai
+
+# WEEK 3: Import policy search from policy_rag.py
+from policy_rag import search_policy_docs
 
 # STEP 1: Load Gemini API key
 load_dotenv()
@@ -55,11 +58,6 @@ def classify_ticket_category(text: str):
     return "other"
 
 
-# TEST: Check login problem classification
-print("Login test result:",
-      classify_ticket_category("I cannot log in to my account"))
-
-
 # STEP 5: Check refund eligibility
 def check_refund_eligibility(order_id: str):
     order = orders.get(order_id)
@@ -79,7 +77,23 @@ def check_refund_eligibility(order_id: str):
     }
 
 
-# STEP 6: Gemini tool schemas
+# WEEK 3 - STEP 6: Search company policy documents
+def search_policy_tool(query: str, top_k: int = 3):
+    results = search_policy_docs(query, top_k=top_k)
+
+    return {
+        "policy_results": [
+            {
+                "source": item["source"],
+                "content": item["text"],
+                "similarity": round(item["score"], 4)
+            }
+            for item in results
+        ]
+    }
+
+
+# STEP 7: Gemini tool schemas
 tools_list = [
     {
         "type": "function",
@@ -87,7 +101,9 @@ tools_list = [
         "description": "Check customer order status using order ID.",
         "parameters": {
             "type": "object",
-            "properties": {"order_id": {"type": "string"}},
+            "properties": {
+                "order_id": {"type": "string"}
+            },
             "required": ["order_id"]
         }
     },
@@ -97,7 +113,9 @@ tools_list = [
         "description": "Classify a support ticket as billing, shipping, bug, or other.",
         "parameters": {
             "type": "object",
-            "properties": {"text": {"type": "string"}},
+            "properties": {
+                "text": {"type": "string"}
+            },
             "required": ["text"]
         }
     },
@@ -107,48 +125,72 @@ tools_list = [
         "description": "Check whether an order is eligible for a refund.",
         "parameters": {
             "type": "object",
-            "properties": {"order_id": {"type": "string"}},
+            "properties": {
+                "order_id": {"type": "string"}
+            },
             "required": ["order_id"]
+        }
+    },
+    {
+        "type": "function",
+        "name": "search_policy_docs",
+        "description": "Search company policy documents for rules about refunds, returns, cancellations, shipping, delivery, and escalation. Use this before answering policy-related questions.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "query": {"type": "string"},
+                "top_k": {"type": "integer"}
+            },
+            "required": ["query"]
         }
     }
 ]
 
 
-# STEP 7: Available Python functions
+# STEP 8: Available Python functions
 available_functions = {
     "lookup_order_status": lookup_order_status,
     "classify_ticket_category": classify_ticket_category,
-    "check_refund_eligibility": check_refund_eligibility
+    "check_refund_eligibility": check_refund_eligibility,
+    "search_policy_docs": search_policy_tool
 }
 
 
-# STEP 8: System instructions
+# STEP 9: System instructions
 SYSTEM_PROMPT = """
 You are TicketPilot, a customer support ticket triage agent.
 
 Your responsibilities:
+
 1. Identify the ticket category.
 2. Check order status when an order ID is available.
 3. Check refund eligibility when a refund is requested.
-4. Never promise a refund unless the refund tool confirms eligibility.
-5. Never invent order details.
-6. Write a polite and helpful customer reply.
-7. If information is missing, ask the customer for it.
-8. Treat confusing or unclear tickets carefully.
+4. Before answering questions about refunds, returns, cancellations,
+   shipping, delivery timelines, or escalation, call search_policy_docs.
+5. Base policy-related answers only on the retrieved policy documents.
+6. Mention the exact policy source filename in your customer reply.
+7. Never invent company policies or delivery promises.
+8. If no relevant policy information is found, honestly say that
+   the policy information could not be confirmed.
+9. Never promise a refund unless the refund tool confirms eligibility.
+10. Never invent order details.
+11. Write a polite and helpful customer reply.
+12. If information is missing, ask the customer for it.
+13. Treat confusing or unclear tickets carefully.
 """
 
 
-# STEP 9: Read tickets from tickets.json
+# STEP 10: Read tickets from tickets.json
 with open("tickets.json", "r", encoding="utf-8") as file:
     tickets = json.load(file)
 
 if isinstance(tickets, dict):
     tickets = tickets.get("tickets", list(tickets.values()))
 
-print("\n========== TICKETPILOT STARTED ==========\n")
+print("\n========== TICKETPILOT WEEK 3 STARTED ==========\n")
 
 
-# STEP 10: Process each support ticket
+# STEP 11: Process each support ticket
 for ticket in tickets:
 
     ticket_id = ticket.get("ticket_id", ticket.get("id", "Unknown"))
@@ -169,10 +211,11 @@ for ticket in tickets:
         "Analyze this support ticket:\n"
         + json.dumps(ticket)
         + "\nUse the available tools when needed. "
-        + "Give the category and a helpful customer reply."
+        + "Search policy documents before making policy-related claims. "
+        + "Give the category and a helpful customer reply with policy sources."
     )
 
-    # STEP 11: Multi-round tool calling (maximum 5 rounds)
+    # STEP 12: Multi-round tool calling
     for round_number in range(5):
 
         response = client.interactions.create(
@@ -228,7 +271,7 @@ for ticket in tickets:
     else:
         print("\nSafety limit reached: Maximum 5 tool rounds.")
 
-    # STEP 12: Display final result
+    # STEP 13: Display final result
     print("\n========== TICKET RESULT ==========")
 
     print("Ticket ID:", ticket_id)

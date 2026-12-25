@@ -1,0 +1,9 @@
+# Return Policy
+
+1. Customers can request a product return within 7 days of delivery.
+2. Products must be unused and in their original packaging.
+3. Customers must provide the order ID and reason for return.
+4. Damaged or incorrect products should be reported to customer support.
+5. Return requests must be reviewed and approved by the support team.
+6. Refunds for approved returns follow the refund policy.
+7. The support team must verify the return request before confirming approval.

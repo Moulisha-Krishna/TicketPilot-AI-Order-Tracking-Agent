@@ -1,0 +1,9 @@
+# Refund Policy
+
+1. Customers can request a refund within 7 days of receiving their order.
+2. Refunds are available only for cancelled orders or eligible returned products.
+3. Products must be unused and in their original condition for return-based refunds.
+4. Refund requests must include the order ID and reason for the request.
+5. Approved refunds will be processed within 5 to 7 business days.
+6. Orders that have already been delivered are not automatically eligible for refunds.
+7. The support team must review requests that do not meet these conditions before making a decision.

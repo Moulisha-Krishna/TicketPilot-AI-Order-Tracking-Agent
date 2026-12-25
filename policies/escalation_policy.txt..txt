@@ -1,0 +1,8 @@
+# Escalation Policy
+
+1. Customers with unresolved issues should be referred to the support team supervisor.
+2. Billing disputes involving duplicate payments must be reviewed by the billing team.
+3. Technical problems that cannot be resolved by the first-level support team must be escalated to technical support.
+4. Urgent customer complaints should receive priority review.
+5. The support team must include the ticket ID and issue details when escalating a case.
+6. Agents must not promise refunds or compensation without approval from the authorized team.

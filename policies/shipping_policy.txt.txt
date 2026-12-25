@@ -1,0 +1,9 @@
+# Shipping Policy
+
+1. Standard shipping usually takes 3 to 5 business days.
+2. Express shipping usually takes 1 to 2 business days.
+3. Customers can track their orders using their order ID.
+4. If an order is delayed beyond the expected delivery date, customers should contact customer support.
+5. Shipping delays may happen due to weather conditions or courier problems.
+6. Once an order is shipped, the delivery address cannot be changed through the normal support process.
+7. The support team should check the order status before promising a delivery date.
